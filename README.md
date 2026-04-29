@@ -1,4 +1,4 @@
-# 🤖 Telegram Archive Bot 
+# 🤖 Telegram Archive Bot — Node.js
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js >=18](https://img.shields.io/badge/Node.js-%3E%3D18-brightgreen)](https://nodejs.org)
@@ -15,7 +15,7 @@
 
 ---
 
-## ✨ **Features**
+## ✨ Features
 
 | Feature | Description |
 |---------|-------------|
@@ -32,14 +32,14 @@
 
 ---
 
-## 🚀 **Quick Start**
+## 🚀 Quick Start
 
-### **Prerequisites**
+### Prerequisites
 - Node.js 18+
 - [Supabase](https://supabase.com) account (free tier)
 - Telegram Bot token from [@BotFather](https://t.me/BotFather)
 
-### **1. Install Dependencies**
+### 1. Install Dependencies
 
 ```bash
 git clone https://github.com/alihaidershakermax/telegram-archive-bot-node.git
@@ -47,7 +47,7 @@ cd telegram-archive-bot-node
 npm install
 ```
 
-### **2. Environment Setup**
+### 2. Environment Setup
 
 ```bash
 cp .env.example .env
@@ -71,7 +71,7 @@ WELCOME_PHOTO=https://example.com/welcome.jpg
 CACHE_TTL_SECONDS=60
 ```
 
-### **3. Database Setup (Supabase)**
+### 3. Database Setup (Supabase)
 
 Open **Supabase Dashboard** → **SQL Editor** → Run all `.sql` files in `migrations/` folder in order:
 
@@ -85,7 +85,7 @@ Open **Supabase Dashboard** → **SQL Editor** → Run all `.sql` files in `migr
 -- 007_shared_files.sql (file sharing)
 ```
 
-### **4. Run the Bot**
+### 4. Run the Bot
 
 ```bash
 npm start
@@ -98,9 +98,9 @@ npm run dev
 
 ---
 
-## 📖 **Usage**
+## 📖 Usage
 
-### **End User Commands**
+### End User Commands
 
 | Command | Description |
 |---------|-------------|
@@ -130,7 +130,7 @@ npm run dev
   ```
 - Send it to anyone → when clicked: opens bot and shows file instantly
 
-### **Admin Commands**
+### Admin Commands
 
 | Command | Description |
 |---------|-------------|
@@ -143,7 +143,7 @@ npm run dev
 
 ---
 
-## 🏗️ **Project Structure**
+## 🏗️ Project Structure
 
 ```
 telegram-archive-bot-node/
@@ -185,9 +185,9 @@ telegram-archive-bot-node/
 
 ---
 
-## 🔗 **File Sharing System**
+## 🔗 File Sharing System
 
-### **How It Works**
+### How It Works
 
 1. **User taps a file** → **🔗 Share** button appears
 2. **Tap Share** → Bot creates link:
@@ -202,15 +202,15 @@ telegram-archive-bot-node/
    - Auto-logged as "viewed"
    - File displayed at full quality
 
-### **Permissions**
+### Permissions
 - **Link lifetime:** 30 days (configurable in `createShareLink`)
 - **Attachment:** File stored in archive channel (referenced via `file_id`)
 
 ---
 
-## 🗄️ **Database Schema (Supabase)**
+## 🗄️ Database Schema (Supabase)
 
-### **Core Tables**
+### Core Tables
 
 | Table | Description |
 |-------|-------------|
@@ -231,7 +231,7 @@ telegram-archive-bot-node/
 
 ---
 
-## ⚙️ **Configuration**
+## ⚙️ Configuration
 
 All configuration is via environment variables:
 
@@ -248,9 +248,9 @@ All configuration is via environment variables:
 
 ---
 
-## 🛠️ **Development**
+## 🛠️ Development
 
-### **Adding a New Command**
+### Adding a New Command
 
 In `handlers/commands.js`:
 ```javascript
@@ -264,7 +264,7 @@ In `bot.js`:
 bot.command('mycmd', myCommand);
 ```
 
-### **Adding a Keyboard Button**
+### Adding a Keyboard Button
 
 In `keyboards/index.js`:
 ```javascript
@@ -276,7 +276,7 @@ export const getMainKeyboard = () => {
 };
 ```
 
-### **Database Query with Caching**
+### Database Query with Caching
 
 In `database/queries.js`:
 ```javascript
@@ -294,28 +294,28 @@ export const getFileById = async (fileId) => {
 
 ---
 
-## 🐛 **Troubleshooting**
+## 🐛 Troubleshooting
 
-### **`shared_files table does not exist`**
+### `shared_files table does not exist`
 **Fix:** Run migration `007_shared_files.sql` in Supabase SQL Editor.
 
-### **`BOT_TOKEN is not set`**
+### `BOT_TOKEN is not set`
 **Fix:** Check `.env` file — ensure `BOT_TOKEN` is correctly set.
 
-### **`Module not found: '@supabase/supabase-js'`**
+### `Module not found: '@supabase/supabase-js'`
 **Fix:** Run `npm install` again.
 
-### **`Cannot read property 'chat' of undefined`**
+### `Cannot read property 'chat' of undefined`
 **Fix:** Ensure `ARCHIVE_CHANNEL_ID` is correct and bot is admin in that channel.
 
-### **`Message is too long` when sending file**
+### `Message is too long` when sending file
 **Fix:** Check file size — Telegram limit is 50 MB for bots. Consider compression or splitting.
 
 ---
 
-## 📦 **Production Deployment**
+## 📦 Production Deployment
 
-### **Using PM2 (Recommended)**
+### Using PM2 (Recommended)
 
 ```bash
 npm install -g pm2
@@ -341,7 +341,7 @@ module.exports = {
 };
 ```
 
-### **Using Docker**
+### Using Docker
 
 **Dockerfile:**
 ```dockerfile
@@ -369,7 +369,7 @@ services:
       - ./data:/app/data
 ```
 
-### **Using Heroku**
+### Using Heroku
 
 ```bash
 heroku create telegram-archive-bot
@@ -380,7 +380,7 @@ heroku ps:scale worker=1
 
 ---
 
-## 📊 **Statistics Template**
+## 📊 Statistics Template
 
 ```
 👥 Users:        1,234
@@ -394,7 +394,7 @@ heroku ps:scale worker=1
 
 ---
 
-## 🤝 **Contributing**
+## 🤝 Contributing
 
 Contributions are welcome! Please:
 
@@ -406,13 +406,13 @@ Contributions are welcome! Please:
 
 ---
 
-## 📄 **License**
+## 📄 License
 
 MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 👤 **Author**
+## 👤 Author
 
 **Ali al-Akbar Haidar**  
 🔗 [Portfolio](https://alialakbarhaidarshaker.vercel.app)  
@@ -422,4 +422,13 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 🔗 **الروابط**
+## 🔗 Links
+
+- **Repo (Node.js):** https://github.com/alihaidershakermax/telegram-archive-bot-node
+- **Repo (Python):** https://github.com/alihaidershakermax/telegram-archive-bot-py
+- **Live Bot:** https://t.me/arcivealibot
+- **Portfolio:** https://alialakbarhaidarshaker.vercel.app
+
+---
+
+> **Note:** This is the **Node.js (modular)** version. For a monolithic Python version, see [telegram-archive-bot-py](https://github.com/alihaidershakermax/telegram-archive-bot-py).
