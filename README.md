@@ -1,4 +1,4 @@
-# 🤖 Telegram Archive Bot — Node.js
+# 🤖 Telegram Archive Bot 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Telegram Bot](https://img.shields.io/badge/Telegram-Bot-blue)](https://t.me/arcivealibot)
@@ -322,11 +322,3 @@ MIT — see [LICENSE](LICENSE) for details.
 ---
 
 ## 🔗 **الروابط**
-
-- **Repo (Node.js):** https://github.com/alihaidershakermax/telegram-archive-bot-node
-- **Repo (Python):** https://github.com/alihaidershakermax/telegram-archive-bot
-- **Bot:** https://t.me/arcivealibot
-
----
-
-> **ملاحظة:** هذه نسخة Node.js من البوت. النسخة Python الأصلية موجودة في [`telegram-archive-bot`](https://github.com/alihaidershakermax/telegram-archive-bot).
